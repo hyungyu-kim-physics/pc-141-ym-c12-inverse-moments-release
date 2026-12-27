@@ -1,0 +1,14 @@
+Sat Dec 26 12:44:28 UTC 2026
+Investigating additive bridge equations finite volume
+Sat Dec 26 12:44:46 UTC 2026
+Endpoint row/column regression gives tanh lower cost plus interaction defect. Diagonal eigen-square test detects strictness. Rank-two antisymmetric generator yields explicit lift.
+Sat Dec 26 12:46:20 UTC 2026
+Completed regression obstruction and global finite-volume feasible lift.
+Sat Dec 26 12:46:54 UTC 2026
+Added finite-torus smooth approximation by commuting truncations, sector budget and nesting.
+Sat Dec 26 12:47:13 UTC 2026
+Finite chain least-cost and budget computations.
+Sat Dec 26 12:47:19 UTC 2026
+First test mistyped rank-two estimate omitting 1 within numerator, corrected to match original manuscript.
+Sat Dec 26 12:47:44 UTC 2026
+Cross-read limiting passage and first Fisher comparison. No fatal flaw in those snapshots.

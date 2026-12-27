@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "bridge-exact.py", line 76, in <module>
+    check(weights,stride)
+  File "bridge-exact.py", line 69, in check
+    assert witness == 2*lam**2*(1-lam)/(1+lam)*mass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

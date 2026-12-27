@@ -1,0 +1,7 @@
+# Selected discovery evidence
+
+**complete=false** · Partial historical record in a custom format. This guide and the indexes are retrospective. Original event files and excerpts retain their wording and time precision. No prompts or calls were reconstructed. The first searches, complete parallel sessions and full tool exchanges are missing. Personal paths, private metadata and unrelated work are omitted. No Grade A certification is claimed.
+
+[ORDER.csv](ORDER.csv) lists the timestamped notes once, by UTC, with inclusive line numbers. Equal times do not order parallel work. Two R15 timestamps have no description. The R12 face estimate and [R14 calculation](YMC12-R14/identities.md) are antecedents, with no reliable discovery time. R15 and R16 main excerpts also contain the recovered openings. The R16 note saying “tanh lower cost” is inaccurate. The relaxed cost uses coth and the reciprocal controls the envelope. The two RC1 outputs share one log. For corrections and undated records see [the chronology](../log.md).
+
+[SOURCES.csv](SOURCES.csv) maps the recovered selections to one-based original and public lines, using SHA-256. A path redaction leaves the traceback basename. File names in the source columns identify historical archives held separately. Historical scripts and fragments are evidence only. Use the [repository instructions](../README.md) to reproduce the current results.

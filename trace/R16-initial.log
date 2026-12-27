@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "canon_test.py", line 48, in <module>
+    vals.append(check(Q))
+                ^^^^^^^^
+  File "canon_test.py", line 38, in check
+    assert M<=.5*(1+(lam[-2]**2)/p.min())*np.mean(f**2)+1e-10
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,11 @@
+PASS 100 rational parameter/lag tests including repeated contact choices
+pi proportional to (1, 1) k 1 relaxed 5/12 excess 0 witness 0
+pi proportional to (1, 1) k 2 relaxed 17/60 excess 0 witness 0
+pi proportional to (1, 1) k 5 relaxed 1025/4092 excess 0 witness 0
+pi proportional to (1, 2, 3) k 1 relaxed 16/3 excess 23/175 witness 8/15
+pi proportional to (1, 2, 3) k 2 relaxed 272/75 excess 103/1125 witness 6/25
+pi proportional to (1, 2, 3) k 5 relaxed 3280/1023 excess 5983/1383800 witness 31/5280
+pi proportional to (3, 2, 4, 1) k 1 relaxed 80/63 excess 8798/441441 witness 8/63
+pi proportional to (3, 2, 4, 1) k 2 relaxed 272/315 excess 33697/2662660 witness 2/35
+pi proportional to (3, 2, 4, 1) k 5 relaxed 16400/21483 excess 3704221/7320249552 witness 31/22176
+PASS: exact rational bridge checks

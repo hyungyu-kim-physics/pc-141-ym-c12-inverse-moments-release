@@ -1,0 +1,981 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{124765}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{ink}{PHYSICS COMMONS\quad /\quad PC-141 / YM-C12}}
+\rhead{\small WILSON TRANSFER OPERATORS}\cfoot{\thepage}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 0.5pt}
+\setlength{\parindent}{1.3em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\hypersetup{pdftitle={Sharp inverse spectral moments and bridge constraints for Wilson transfer operators},pdfauthor={Hyungyu Kim},pdfsubject={PC-141 / YM-C12, partial result}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\begin{document}
+\thispagestyle{plain}
+\begin{flushleft}
+{\small\color{ink} PHYSICS COMMONS\quad /\quad PC-141 / YM-C12\qquad PARTIAL RESULT}\par\vspace{9pt}
+{\LARGE\bfseries Sharp inverse spectral moments and bridge constraints for Wilson transfer operators\par}\vspace{7pt}
+{\large Hyungyu Kim}\quad {\small Department of Physics, KAIST}\\[2pt]
+{\small AI-assisted research\quad $\cdot$\quad 27 December 2026}
+\end{flushleft}
+\begin{abstract}
+How much low-energy spectral weight can a strip insertion carry at fixed cost? In four-dimensional $SU(2)$ and $SU(3)$ Wilson theory we consider a gauge-invariant history and its time reflection. Their average must have zero conditional mean given the joint exterior of a strip of half-width $k$. With the mean square of this average as cost, the sharp constants for the inverse-energy moment and bilateral time susceptibility are $k$ and $2k$. No higher inverse power has a uniform bound. For $0\le a<d\le 2\operatorname{arsinh}1$, the supremum of the spectral weight in $(a,d]$ per unit cost is $\tanh(kd)$ for each group separately. We approach the suprema by varying the coupling and support. On a fixed spatial torus with infinite time, prescribing the output adds a bridge correction to the spectral cost. This correction is strictly positive on an open dense set of centered neutral outputs.
+\end{abstract}
+
+\section{Spectral weight at fixed
+cost}\label{spectral-weight-at-fixed-cost}
+
+A small correlation can reflect weak overlap with low-energy states. A mass gap requires an interval above the vacuum free of spectrum. We quantify the overlap by comparing the spectral weight of a strip insertion with the mean square of its reflection average. Optimizing over Wilson systems gives sharp bounds. Prescribing the output in one system poses a further problem: the joint law of the strip endpoints imposes a constraint invisible to the spectral bound alone.
+
+Take pure isotropic Wilson theory in four dimensions with \(N=2,3\),
+Haar probability per link and weight
+\(\exp(b\sum_p\mathrm{Re\,Tr}\,U_p)\), \(b>0\). Count each unoriented
+face once. Thus \(\beta_W=Nb\) in the normalized-trace convention. Write
+\(c(U)=N-\mathrm{Re\,Tr}\,U\). In a complex inner product we conjugate
+the first slot. We use lattice units and untwisted even periods of
+length at least four. A direct periodic limit is a local weak limit with
+all periods diverging at fixed \(b\). A cylinder keeps the spatial torus
+finite and sends the time period to infinity. Write \(P_0\) for the
+entire fixed projection of the normalized transfer \(T\).
+
+Let \(A^+\) be a gauge-invariant square-integrable history on \([0,k]\),
+\(k\) a positive integer. Its site reflection is \(A^-\). Put
+\(h=[A^+]\) in the Osterwalder--Schrader (OS) space, \(B=(A^++A^-)/2\)
+and \(M=\mathbb E|B|^2\). Admissibility means
+\(\mathbb E[B\mid\mathcal E_k]=0\), where \(\mathcal E_k\) is generated
+jointly by the two closed exteriors of \((-k,k)\). A time interval
+includes spatial links at its endpoints and temporal links entirely in
+the interval.
+
+
+
+\clearpage
+\subsection{Main results}\label{main-results}
+
+Theorems~\ref{th:1} and~\ref{th:2} and Corollary~\ref{th:4} yield the following sharp constants.
+Each entry is the supremum of the quantity divided by \(M>0\), for
+either group separately. Coupling and finite spatial support may vary.
+Write \(H=-\log T\) on the positive spectral part,
+\(q_n=\langle h,T^nh\rangle\) and \(P_{a,d}=\mathbf1_{(a,d]}(H)\).
+On $\ker T$ we take inverse powers and finite-window projections to be zero and the $\coth$ multiplier to be one. On the fixed space the singular forms have infinite weight. In the fourth line the quotient at zero is defined by continuity.
+
+\[
+\begin{array}{ll}
+\hline
+\text{Quantity} & \text{Best constant}\\
+\hline
+\langle h,\coth(kH)h\rangle & 1\\
+\langle h,H^{-1}h\rangle & k\\
+\langle h,H^{-\alpha}h\rangle,\quad\alpha>1 & +\infty\\
+\sum_{n\ge0}q_n & C_k=\max_{E\ge0}\tanh(kE)/(1-e^{-E})\\
+q_0+2\sum_{n\ge1}q_n & 2k\\
+\|P_{a,d}h\|^2,\quad 0\le a<d\le 2\operatorname{arsinh}1 & \tanh(kd)\\
+\hline
+\end{array}
+\]
+
+The first line uses a familiar reversible variance multiplier. The proof
+in §2 bounds it by a path cost using a negative covariance identity.
+Section 3 realizes the limiting ratios in Wilson theory using terms that
+vanish in OS space but change that cost. We use transported curvature
+methods related to
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4594}{Yu,
+\#4594} and
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6489}{Titov,
+\#6489}.
+
+\textbf{Prescribed output.} On a cylinder, Theorem~\ref{th:3} in §4 gives the
+exact minimum \[
+\mathcal M_k(f)=\langle f,\coth(kH)f\rangle+\tfrac12\|z_f\|_p^2 .
+\] Here \(z_f\) is the shortest correction imposing the joint bridge
+constraint while keeping the two marginal constraints. Some neutral
+\(f\) requires a nonzero correction at each fixed system and half-width. A
+center cut multiplies all spatial links crossing a dual coordinate plane
+by a fixed central element in the positive orientation, on every time
+slice. Neutral vectors are invariant under all such cuts. In particular
+contractible loops are neutral.
+
+Section 5 extracts the last two sharp bounds, translates them into
+insertion costs and specifies what is missing for YM-C12. Results for
+mixed dictionaries are outside this paper.
+
+\section{Conditional centering and inverse
+energy}\label{conditional-centering-and-inverse-energy}
+
+\subsection{Reconstruction on
+histories}\label{reconstruction-on-histories}
+
+Write \(\omega\) for the limiting expectation. Site reflection
+\(\theta\) about zero acts linearly on functions, fixes spatial links at
+zero and reverses temporal transport. The OS form is
+\(\omega(\overline{\theta A}C)\), linear in the second argument. On an
+even time circle condition on both boundary slices of a half-circle. The
+two reflected interiors are conditionally independent and identically
+distributed, proving positivity. For a reflection between sites,
+condition on the temporal links crossing both cuts. Gauge
+transformations at their disjoint endpoints set these links to identity
+without changing Haar integrals or invariant half-tests. Each crossing
+face now gives a kernel \(\exp(b\,\mathrm{Re\,Tr}(UV^*))\). Its power
+series is a positive sum of tensor inner products in real matrix
+coordinates. The product kernel is positive, and the remaining weights
+factor across the cut.
+
+Pass both forms first on fixed cylinder tests. Ordinary \(L^2\)
+Cauchy--Schwarz and gauge-averaged cylinder approximation extend the
+forms to invariant square-integrable histories. This extension precedes
+the exterior constraint, so approximants need not preserve that
+constraint. With \(\tau\) shifting supports forward one step, reflection
+and translation give symmetry of \(\tau\) in the site form. If
+\(a_n=\|[\tau^n A]\|\), then \[
+a_n^2=\langle[A],[\tau^{2n}A]\rangle\le a_0a_{2n},\qquad a_n\le\|A\|_2.
+\] Iterating gives \(a_1\le a_0\), also when \(a_0=0\). Thus translation
+respects null vectors and defines a self-adjoint contraction on the
+completed quotient. Link reflection at \(1/2\) applied to \(\tau A\)
+gives \(\langle[A],[\tau A]\rangle\ge0\). Hence \(0\le T\le I\). No
+completeness of a single slice in the infinite-volume OS space is
+required.
+
+\subsection{From Haar differentiation to the strip
+estimate}\label{from-haar-differentiation-to-the-strip-estimate}
+
+Write \(S_{\rm act}=b\sum_p\mathrm{Re\,Tr}(U_p)\) for the exponent,
+using only its local derivatives. The Haar derivative $X$ multiplies an
+oriented link on the left by \(\exp(tX)\), with the algebra basis
+orthonormal for the real Frobenius metric. For a smooth spatial field $u$
+at time zero put
+
+\[
+ A^\pm=-\sum_i [X_i u_i+u_i X_i(S_s+2 S_\pm)],\qquad
+ B=(A^++A^-)/2,\qquad W=(A^+-A^-)/2,
+\]
+
+where \(S_s\) comprises spatial faces of that slice and \(S_\pm\) the
+incident forward and backward temporal faces. Use finitely many spatial
+components and gauge-invariant insertions, with \(A^-=\theta A^+\). For
+any smooth cylinder test $G$,
+\(\omega(\bar B G)=\sum_i\omega(\bar u_i X_i G)\) by compact Haar
+integration by parts. For exterior cylinder tests every indicated
+derivative is zero. Density in the exterior \(L^2\) space then shows
+that $B$ has zero conditional mean given the exterior of the open strip
+\((-1,1)\).
+
+\begin{theorem}[Strip inequality]\label{th:1}
+More generally let \(A^+\) be any
+gauge-invariant square-integrable history on \([0,k]\), \(k\ge1\),
+\(A^-=\theta A^+\). Assume $B$ as above is orthogonal to the exterior
+algebra consisting of both closed half-spaces at times \(\le-k\) and
+\(\ge k\). For example $B$ may be a sum of full weighted divergences on
+spatial links strictly inside the strip. Set \(h=[A^+]\) and
+\(M=\omega |B|^2\). Then
+
+\begin{equation}\label{eq:strip}
+ \int\frac{1+\lambda^{2k}}{1-\lambda^{2k}}\,d\mu_h(\lambda)
+ \le M,\qquad
+ \|H^{-1/2}h\|^2\le kM,\qquad
+ \sum_{n\ge0}\langle h,T^nh\rangle\le C_k M .
+\end{equation}
+\end{theorem}
+Here \(\mu_h\) is the spectral measure of $T$ on $h$. The constant \(C_k\) is given in Section~\ref{main-results}.
+\begin{proof} With \(W=(A^+-A^-)/2\), even and odd functions are
+orthogonal even over the complex numbers. Reflection parity gives
+\(\|h\|^2=M-\omega|W|^2\). For \(n\ge 2k\) each translated opposite
+strip lies outside the other's open interior. In particular a common
+endpoint is harmless. Dropping all $B$ terms by the conditional identity
+gives
+\(\omega(\overline{W_0}W_n)=-\omega(\overline{A^-_0}A^+_n)=-\langle h,T^nh\rangle\).
+No identity at spacings \(1,\ldots,2k-1\) was used. Positivity of the
+ordinary squared norm of \(\sum_{j=0}^{l-1}W_{2kj}\) gives
+\(2\sum_{j=1}^{l-1}(1-j/l)\langle h,T^{2kj}h\rangle\le\omega|W|^2\). Now
+take monotone limits. Only fixed cylinder identities were passed through
+a volume limit. In particular this proof never interchanges an unbounded
+multiplier with that limit.
+
+Indeed
+\(1+2\sum_{j\ge1}\lambda^{2kj}=(1+\lambda^{2k})/(1-\lambda^{2k})\). The
+first weight is \(\coth(kE)\) for \(\lambda=e^{-E}\), with value one at
+\(\lambda=0\). Its infinite value at one removes every fixed component.
+On \((\ker T)^\perp\) take \(H=-\log T\) and extend inverse powers by
+zero on \(\ker T\) and as forms off the fixed space. The estimate
+asserts membership in the square-root form domain, not necessarily the
+operator domain of \(\coth(kH)\). Use \(\coth(kE)\ge1/(kE)\) and
+\(\tanh(kE)\le k\tanh E\le 2k(1-e^{-E})\). In fact put
+\[ C_k=\max_{E\ge0}\frac{\tanh(kE)}{1-e^{-E}}, \] with ratio $k$ at zero.
+Scalar comparison gives this constant, with \(k<C_k\le k(1+\sqrt2)/2\)
+by the expansion \(k+kE/2+O_k(E^2)\) at zero and
+\(\tanh(kE)\le k\tanh E\). For $k$ equal to one, maximizing
+\((1+x)/(1+x^2)\) over \(0\le x\le1\) gives \(C_1=(1+\sqrt2)/2\).
+\end{proof}
+Polarizing the common estimate for linear combinations gives the same
+matrix order for all finite lists with the same strip. No dependence on
+$b$ or volume enters these constants. When only a central-slice divergence
+is used with a longer split of half-width $k$, sampling at spacing \(k+1\)
+suffices if $B$ annihilates every function omitting that central slice's
+differentiated links. The bound then uses \(\coth((k+1)E/2)\).
+
+The hypothesis is substantive. Mere centering cannot replace it, as
+shown below. The translated output \(T^nh\) obeys the same upper bound
+since its spectral measure acquires a factor \(\lambda^{2n}\). This does
+not assert admissibility at the original half-width after translating a
+half-history. Applying \((I-T)^j\) gives the higher moment with weight
+\(E^{-1-2j}\) at cost at most \(kM\) by \(1-e^{-E}\le E\). Such
+explicitly imposed zeros are additional information.
+
+\subsection{The output operator}\label{the-output-operator}
+
+Let \(S_k:A^+\mapsto h\) act on square-integrable admissible splits with
+norm \(\sqrt M\). The proof above works directly in this space by
+conditional expectation and Cauchy--Schwarz, and
+\(\|A^+\|_2^2=M+\|W\|_2^2\le 2M\). The constraints are closed. In
+particular \[ S_kS_k^*\le \tanh(kH). \] Indeed
+\(D_k=(\coth(kH))^{1/2}S_k\) is contractive by the form estimate, so
+\(S_k=(\tanh(kH))^{1/2}D_k\) with the inverse multiplier zero on fixed
+vectors and one on the transfer kernel. This gives no lower bound on the
+range of \(S_k\).
+
+\section{Sharpness inside the four-dimensional Wilson
+family}\label{sharpness-inside-the-four-dimensional-wilson-family}
+
+\begin{theorem}[Optimal constants]\label{th:2}
+For each group and fixed
+positive integer $k$, the least constants multiplying $M$ in~\eqref{eq:strip} are
+\(1,k,C_k\), respectively. For any real \(\alpha>1\), the analogous
+constant for \(H^{-\alpha}\) is infinite, including at half-width one. All
+singular expressions are quadratic forms with values allowed in
+\([0,\infty]\). We prove optimality for the split-strip class, allowing
+the finite spatial support and coupling to vary.
+\end{theorem}
+The proof occupies the rest of this section. We first remove a possible constant background in the weak-coupling limit on each fixed window.
+
+\subsection{Single-face concentration}\label{single-face-concentration}
+
+Use the shifted partition function with density proportional to
+\(\exp(-b\sum c)\). Assume \(b\ge1\) in the volume estimates. For
+\(0<b<1\) boundedness of $c$ suffices. In the indicated time limits, for
+each plaquette \(\mathbb E e^{bc(U_p)/8}\le C_N\). Let \(V\) be the site
+count, \(m\) the time period and \(D=N^2-1\). Gauge fix a spanning tree
+to identity by recursive changes of Haar variables and restrict the
+remaining \(3V+1\) links to a ball of radius \(b^{-1/2}\). Each
+plaquette costs \(O_N(1/b)\), hence
+\(Z(b)\ge(c_N b^{-D/2})^{3V+1}e^{-C_N V}\) for the cost convention. In
+temporal gauge off one seam drop spatial and seam costs and integrate
+open chains to get \(Z(b/2)\le(C_N b^{-D/2})^{3V(1-1/m)}\). The Haar
+estimates follow from exponential coordinates at the unique zero of $c$
+and compactness. The remaining power of \(b\) in the ratio per site is
+\(b^{(D/2)(3/m+1/V)}\). Thus \((Z(b/2)/Z(b))^{1/V}\) is bounded in the
+time limit at fixed $b$ uniformly in spatial volume.
+
+On each elementary four-cube put
+\(A=\exp((b/8)\sum_{p\subset Q_4}c(U_p))\). The product counts each face
+four times. Divide each factor by \((Z(b/2)/Z(b))^{1/V}\). Among subsets
+maximizing the expected normalized product choose one minimizing the
+number of unlike adjacent cubes. Reflection Cauchy--Schwarz across any
+pair of opposite site planes forces both reflected doubles to maximize.
+Their mean disagreement count loses all disagreements at these cuts and
+preserves the other counts on average. Hence no cut has any
+disagreement. Empty and full products both have expectation one. This
+proves the single-cube and thus the single-face estimate. Shared plane
+links are conditioned on in site reflection.
+
+\subsection{A local curvature limit for tests of zero
+sum}\label{a-local-curvature-limit-for-tests-of-zero-sum}
+
+All spatial periods have now diverged. We use \(c(U)=\|U-I\|_F^2/2\) and
+\(\mathrm{Re\,Tr}(XU)=-\langle X,\Pi U\rangle_F\) for each traceless
+anti-Hermitian generator $X$. Here the pairing is real and \(\Pi\) removes
+the trace as well as the Hermitian part. In particular the argument for
+\(SU(3)\) does not use a quaternion parametrization.
+
+On \(\mathbb Z^4\) choose a rooted tree, with finite paths from the
+root. In this gauge each fixed link differs from the identity by
+\(O_{L^p}(b^{-1/2})\) for every fixed finite $p$, by filling the
+associated loop by finitely many faces and using the single-face bound
+in the local estimate. Use the traceless anti-Hermitian projection
+\(\Pi\) and let \(F_b(p)=\sqrt b\,\Pi(U_p)\) in tree gauge. Every
+subsequence has a further local limit in law and moments by the same
+uniform bounds, jointly on all finite sets. For a polynomial of degree j
+the uniform bounds through degree \(2j\) give uniform integrability.
+Errors multiplied by fixed polynomials vanish by Hölder. Write the limit
+$F$. The bound on each component is uniform in position since the norm is
+independent of the tree transport. Then \(dF=0\) by first-order
+expansion of each face as the oriented curl of the projected link
+fluctuations. Here $d$ is the forward cubical coboundary and \(d^*\) its
+counting-measure adjoint, with each orientation counted once.
+
+For every finitely supported algebra-valued one-cochain $v$, the limiting
+law satisfies \[
+ \mathbb E[\langle F,dv\rangle\,P(F)]=\mathbb E[D_{dv}P(F)]
+\] for every real cylinder polynomial $P$. To justify the gauge step,
+differentiate the \emph{original} links at speed \(1/\sqrt b\) with
+the prescribed generators conjugated back by the tree transport at each
+tail. A generator depends on finitely many links and its Haar divergence
+is uniformly \(O_v(b^{-1/2})\), since the paths are fixed.
+Differentiating the transports of a face adds a commutator of size
+\(O_{L^p}(b^{-1/2})\) in the scaled curvature. Differentiating its four
+links gives \((dv)_p+O_{L^p}(b^{-1/2})\) because all fixed tree-gauge
+links tend to identity. In the exponent each generator acting at a
+corner contributes the negative Frobenius pairing with the scaled
+projected holonomy based at that corner, with orientation sign. Changing
+the basepoint by any fixed perimeter path costs \(O_{L^p}(b^{-1/2})\).
+This gives the identity by Haar integration by parts. The vector field
+need not be gauge invariant, since the law before gauge fixing is a
+measure on all raw links. All errors involve fixed polynomials and
+finite paths. Equivalently tree gauge is used only to evaluate functions
+on the original configurations.
+
+On two-forms \(\Delta=dd^*+d^*d\) is the componentwise lattice
+Laplacian. For compactly supported $g$, \(F(\Delta g)=F(dd^*g)\) by
+closedness. Taking \(v=d^*g\) yields the Gaussian moment recursion on
+all such tests, of covariance the Fourier projection \(dd^*/\Delta\)
+with independent orthonormal color coordinates. Indeed the covariance
+against a test $f$ is \(\langle dd^*g,f\rangle\). For \(f_i=\Delta g_i\),
+the recursion pairs slot $i$ with slot j with coefficient
+\(\langle dd^*g_i,\Delta g_j\rangle=\langle f_i,(dd^*/\Delta) f_j\rangle\).
+The Gaussian moments determine the law. This extends to every finitely
+supported $f$ with zero sum separately in each component. For detail put
+\(P_L=I-\Delta/16\), the lazy random walk on \(\mathbb Z^4\). Then
+\(f-P_L^n f\) belongs to the range of \(\Delta\) on finite tests and
+\(\|P_L^n f\|_1\to0\). Each zero-sum test is a sum of translates of
+nearest-neighbor differences. The walk chooses one of four coordinates
+uniformly and takes a lazy one-dimensional step. Conditional on the
+coordinate counts the law is a product, and the total variation distance
+to a unit translation is bounded by the maximum atom of a shifted
+binomial in the relevant coordinate, tending to zero. Uniform \(L^p\)
+bounds on each face transfer the approximation to moments, while the
+Fourier projection is bounded on \(\ell^2\). Explicitly, the difference
+is \(\Delta(\sum_{j=0}^{n-1}P_L^jf/16)\). With $m$ steps in one coordinate
+the conditional law there is \(\operatorname{Bin}(2m,1/2)-m\), and the
+\(\ell^1\) shift difference is twice its largest atom. Every
+subsequential law on such tests is therefore the same, giving
+convergence without subsequence selection on this class. No assertion on
+zero momentum is needed. This argument fixes the window first and takes
+$b$ to infinity before enlarging the window.
+
+\subsection{A triangular completion of a one-sided
+score}\label{a-triangular-completion-of-a-one-sided-score}
+
+Let $f$ be a real scalar spatial two-cochain of finite support and componentwise
+zero sum in one slice. Set \(q=d_s^*f\) with \(d_s\) the spatial
+coboundary, and normalize \(\|q\|_2=1\). Define \(g_b\) to be the
+squared Frobenius norm of \(\sum_p f_p\sqrt b\,\Pi(U_p)\) after
+transporting the faces along fixed spatial paths to a common root. This
+is gauge invariant. Take \(u_0=b^{-1}\nabla_s g_b\) on all its spatial
+links. For \(0<|t|<k\) transport each Lie component to the corresponding
+tail at time $t$ by vertical links, obtaining \(u_t\). Let \(B_t\) be the
+full weighted divergence there of \(u_t\), with the \emph{minus} sign
+as in $B$ above. For nonzero $t$ the field has no dependence on spatial
+links of slice $t$. With \(a_t=1-|t|/k\) set \begin{equation}\label{eq:triangular}
+ B^{(k)}=\sum_{|t|<k}a_t B_t,\qquad
+ A^{(k),+}=A^+_0+2\sum_{t=1}^{k-1} a_t B_t .
+\end{equation} Write $M_k=\omega|B^{(k)}|^2$ for the cost of the split in~\eqref{eq:triangular}. The backward expression is its reflection. This satisfies the strip
+hypothesis. For \(t>0\) the earliest temporal connector starts at zero,
+so each added history belongs to the forward half. Each positive-time
+full divergence is OS-null since every reflected test omits its
+differentiated links. Thus the OS vector is precisely the original $h$.
+This null modification can change its cost.
+
+Here is the limiting calculation, using ordinary real color coordinates
+and \(D=N^2-1\). Write \(Y_t=F_{s,t}(f)\) for the spatial curvature test
+at time $t$ and \(Z_t=\langle d^*F,v_t\rangle\) componentwise, where
+\(v_t\) places $q$ at time $t$ on spatial edges. Here \(Z_t=F(dv_t)\), which
+has componentwise zero sum since each entry of \(dv_t\) is a difference.
+The scaled variables have the joint Gaussian limit above. In all fixed
+polynomial moments \[
+ B^{(k)}\ \longrightarrow\ -2D+2Y_0\cdot\sum_{|t|<k}a_t Z_t.
+\] Indeed the derivative of the transported spatial curvature test
+divided by \(\sqrt b\) tends to $q$ in each matching color component. Its
+second derivative divided by $b$ tends to zero, since the initial traces,
+projections and transport paths are fixed smooth functions multiplied by
+\(\sqrt b\). The traced second derivative of \(g_b/b\) therefore tends
+to \(2D\). The exponent derivative divided by \(\sqrt b\) tends to minus
+the incident signed curvature sum as above. All transports tend to
+identity in a common fixed tree gauge. The spatial paths used to define
+\(g_b\) need not coincide with tree paths, as the difference in scaled
+curvatures vanishes in every fixed moment.
+
+With normalized spatial Fourier measure \(dp\), write
+\(s^2=\sum_{i=1}^3|e^{ip_i}-1|^2\), \(E=2\operatorname{arsinh}(s/2)\)
+and \(w=(2\sinh E)^{-1}\). Per color, \[
+ C_j=\mathbb E Y_0Y_j=\int |\widehat q|^2 w e^{-|j|E}dp,\quad
+ \mathbb E Y_0 Z_t=\delta_{0t},\quad
+ \mathbb E Z_t Z_u=\langle dv_t,dv_u\rangle .
+\] The first identity follows by integrating the temporal Fourier
+inverse of \(s^2+2-2\cos p_0\), whose decaying recurrence has root
+\(e^{-E}\) and normalization $w$. The others follow by the Gaussian
+recursion. Thus Wick pairing gives \[
+ M_k\longrightarrow 4D\left[1+C_0\left(2/k+
+ \sum_t a_t^2\int s^2|\widehat q|^2dp\right)\right].
+\] Here \(\sum_t a_t^2=(2k^2+1)/(3k)\). The factor \(2/k\) is the sum of
+squared differences of the triangular weights extended by zero. Spatial
+transversality of $q$ gives the other term.
+
+For \(A_0^\pm\) replace \(Z_0\) in the \(k=1\) formula by
+\(Z_0^\pm=F_{s,0}(\Delta_s f)+2(Y_0-Y_{\pm1})\). In this expression
+\(\Delta_s\) is the spatial Laplacian. For the spatial term this follows
+by spatial closedness. With \(F_{0i}=\partial_0 A_i-\partial_i A_0\) in
+the linearized curl convention,
+\(\langle q,F_{0\bullet}(t)\rangle=Y_{t+1}-Y_t\). The signs of the
+incident faces are minus at time zero and plus at time \(-1\). For the
+temporal term contract the time-space Bianchi identity with $f$ to obtain
+the forward or backward difference of $Y$, equivalently work with the
+linearized curl on a fixed box. The derivative of the spatial action
+occurs once and the adjacent temporal contribution twice. Every
+coefficient in these linear tests has zero total sum in each
+orientation. For \(n\ge0\), including the shared site plane at zero, the
+covariance between the outward factors at times 0 and $n$ is computed by
+multiplying the integrand of \(C_n\) by \(s^2+2-2e^{-E}=1/w\) for each $Z$
+factor. In particular \(\mathbb E Y_0Z_0^\pm=1\). Put
+\(I_n(r)=\int|\widehat q|^2 w^r e^{-nE}dp\). Wick pairing across the two
+outward histories gives \[
+ \langle h,T^nh\rangle\longrightarrow
+ 4D[I_n(1)I_n(-1)+I_n(0)^2].
+\] The two cross pairings are \(C_n\,\mathbb E Z_0^-Z_n^+\) and
+\(\mathbb E(Y_0Z_n^+)\mathbb E(Z_0^-Y_n)\) per color. The within-side
+pairing cancels the divergence constant. This calculation uses only
+bounded powers of the transfer operator.
+
+\subsection{Sharp constants and the higher-moment
+obstruction}\label{sharp-constants-and-the-higher-moment-obstruction}
+
+Concentrate \(|\widehat q|^2dp\) equally at \(\pm(p_*,0,0)\) with
+\(0<p_*<\pi\). For example take $f$ in orientation 12 to be the
+first-coordinate difference of a smooth compactly supported envelope
+\(\phi(x/L)\cos(p_*x_1)\), then normalize $q$. The unmodulated Fourier
+energy concentrates at zero because its squared first differences
+divided by its squared norm are \(O(L^{-2})\). The two translated peaks
+become disjoint in the limit by Cauchy--Schwarz. The multiplier from the
+difference and \(d_s^*\) is nonzero at the peaks and its squared modulus
+times $w$ extends continuously at zero. Hence all the integrals above have
+their monochromatic limits. Fixing $k$ and writing $E$ for the peak energy,
+the iterated limits of \(M_k\) and \(\mu_h\) are \[
+ 4D[1+w(2/k+s^2\sum_t a_t^2)],\qquad
+ 8D\,\delta_{\exp(-2E)} .
+\] Weak convergence follows from the moments on the compact interval.
+Lower bounds for unbounded weights follow by bounded continuous
+truncation, without requiring convergence of the weighted integrals.
+There is no fixed atom for the scores.
+
+As \(E\downarrow0\), the cost is asymptotic to \(4D/(kE)\). Therefore
+the best uniform constants relative to $M$ in the split-strip theorem for
+\(\coth(kH)\) and \(H^{-1}\) are respectively $1$ and $k$. For
+every \(p>1\), even at \(k=1\) no finite uniform constant controls
+\(\langle h,H^{-p}h\rangle/M\). The limiting lower bound grows as
+\(2^{1-p}k E^{1-p}\). This is an obstruction in the actual
+periodic-limit Wilson family at varying $b$ and finite but growing
+support. It is not a divergence theorem for a fixed $b$ or fixed local
+dictionary. A k-independent first-moment estimate may still hold for
+other classes with a larger cost. The free limit is used only in this
+order of limits and gives no estimate at physical momenta exponentially
+small in $b$.
+
+\textbf{Quantifiers for the counterexample.} Write \(M_\infty(E)\) for
+the displayed monochromatic cost. Given any \(R>0\) and \(\alpha>1\),
+first select a positive peak energy such that
+\[8D(2E)^{-\alpha}>2R M_\infty(E).\] Take the continuous test
+\(G(\lambda)=\min\{K,(-\log\lambda)^{-\alpha}\}\) on the closed
+interval, with endpoint values \(0,K\) and \(K>(2E)^{-\alpha}\). In the
+iterated limit the integral of $G$ minus \(R M_k\) is strictly positive.
+Thus choose a large finite packet and then a finite large coupling for
+which the same strict inequality holds. Removing the cap can only
+increase the integral. This gives a violation for each proposed bound
+and does not assert that a given vector has an infinite moment. The same
+capped-test argument works with the other singular weights.
+
+Finally the ordinary centered spatial \(g_b\) has limiting squared norm
+\(2D w^2\) and normalized spectral law concentrated at \(e^{-2E}\) by
+the same computation. The fixed projection contributes at most the limit
+superior of the mass of the closed singleton one, which vanishes at each
+fixed peak. Thus a mere centered split with \(A^+=A^-=g_b-\omega g_b\)
+has no uniform inverse first moment relative to its ordinary squared
+norm, even after spectral removal of all fixed modes. The strip
+conditional identity cannot be discarded.
+
+\subsection{Exact summability constant via a soft
+spectator}\label{exact-summability-constant-via-a-soft-spectator}
+
+We now show sharpness of \(C_k\) in the larger class of smooth covariant
+fields $u$. Fix \(E\) in \((0,2\operatorname{arsinh}(1))\) using a hard
+peak in direction 1 as above. Use a second peak at a distinct positive
+energy \(\epsilon<E\) with spatial wave packet normalized in exactly the
+same way. Denote their transported algebra-valued curvature tests at the
+same root by \(Y_b^H,Y_b^S\). Instead of a gradient of a square take \[
+ u_{0,i}=b^{-1}\langle Y_b^S,X_iY_b^H\rangle
+\] and again use the transported field at other times. The indices of
+the components of each field transform by the adjoint orthogonal action
+at the corresponding tail, so the insertion is gauge invariant. Use
+symmetric weights \[
+ a_t=\sinh((k-|t|)E)/\sinh(kE),\quad |t|\le k,
+\] extended by zero. This preserves the split identity and OS vector. In
+the fixed-window limit the divergence term from differentiating
+\(Y_b^S\) gives \(-D\langle q_S,q_H\rangle\) at zero, and the
+differentiated hard Jacobian contributes zero by the same second
+derivative estimate. In the subsequent packet limit the inner product
+and all hard-soft covariances vanish by disjoint Fourier concentration,
+at each fixed \(\epsilon>0\). Thus the limiting $B$ is the dot product of
+the independent soft coordinate and the weighted hard $Z$ sum. The outward
+insertion uses the soft coordinate times the hard outward factor. The
+limiting covariance and cost are \[
+ \langle h,T^n h\rangle\longrightarrow D\,w_\epsilon\,w_E^{-1} e^{-n(E+\epsilon)},\qquad
+ M_k\longrightarrow D\,w_\epsilon\,w_E^{-1}\coth(kE).
+\] Indeed the quadratic energy \(\sum_t[(a_{t+1}-a_t)^2+s^2 a_t^2]\)
+equals \(2\cosh E-2a_1=2\sinh E\,\coth(kE)\) by the interior difference
+equation. Here \(w_r=(2\sinh r)^{-1}\). Lower semicontinuity of the
+summed correlations divided by cost, followed by
+\(\epsilon\downarrow0\), gives at least \(\tanh(kE)/(1-e^{-E})\). The
+maximum lies inside the available interval. For \(k=1\) the maximizing
+\(e^{-E}=\sqrt2-1\) is available. For \(k\ge2\) the ratio above the
+interval is at most \((1-e^{-2\operatorname{arsinh}(1)})^{-1}<2\), while
+at zero it starts at $k$ and initially increases. This proves exact
+sharpness of \(C_k\) in the Wilson split class. These examples permit
+coupling-dependent fields and growing supports. No optimality claim for
+a prescribed gradient dictionary is implied.
+
+\section{Endpoint optimization and failure of universal
+saturation}\label{endpoint-optimization-and-failure-of-universal-saturation}
+
+Here maximal means \textbf{all square-integrable split histories
+satisfying the two-sided exterior condition}, allowing arbitrary spatial
+support on the torus. Only mean subtraction would give a different
+problem for which the inverse estimate need not hold. Work on a finite
+spatial torus, infinite time, \(b>0\). Use the stationary Wilson slice
+law \(\pi\) and gauge-invariant functions, equivalently the orbit
+quotient. Denote the stride-$k$ transition by \(Q=T^k\) with symmetric
+density \(p(x,y)\) relative to \(\pi\). It is smooth in raw coordinates
+and bounded above and below by positive constants depending on the
+finite system. Indeed integrating temporal links gives a strictly
+positive continuous symmetric kernel, averaging the unprojected
+temporal-gauge kernel over endpoint gauges. The simple positive top
+eigenfunction \(\psi\) gives \(\pi=\psi^2dx\) and the normalized
+transition by dividing the kernel by the top eigenvalue and the two
+copies of \(\psi\). This follows by the spectral expansion on the long
+complementary arc of the periodic cylinder. The strict kernel lower
+bound gives \(\rho=\|Q|_{1^\perp}\|<1\) by splitting off the stationary
+average. More explicitly, write \(K\) for the integrated kernel,
+\(\Lambda\) for its top eigenvalue and normalize \(\int\psi^2dx=1\).
+Then \[p_k(x,y)=K^k(x,y)/(\Lambda^k\psi(x)\psi(y)),\] where the
+numerator is a kernel power under product Haar measure. Strict
+positivity and compactness give simplicity by the positive-kernel
+theorem. On the long arc, operator-norm convergence to the top
+projection becomes uniform kernel convergence after reserving one $K$ on
+each end, by the uniform row \(L^2\) bound. This yields the stationary
+Markov law. All powers below act on this invariant slice space. Proofs
+are given over the reals and extend by complexification, with transposes
+of kernels taken without complex conjugation in the linear constraint.
+
+\subsection{Exact minimization}\label{exact-minimization}
+
+\begin{theorem}[Bridge correction]\label{th:3}
+For every centered complex slice
+vector the minimum strip cost equals the relaxed spectral cost plus half
+the squared norm of the least correction preserving both marginals. The
+correction is nonzero on some neutral vectors for every fixed system and
+$k$.
+\end{theorem}
+
+
+The slice identification used here is specific to the cylinder. The OS
+product of two histories is the ordinary inner product in \(L^2(\pi)\) of
+their future conditional means given the central slice, by reflection
+and the Markov property. Every invariant slice function is its own
+conditional mean. On endpoint pairs use separately gauge-invariant
+functions with norm \(\|a\|_p^2=\int |a(x,y)|^2 p(x,y)d\pi(x)d\pi(y)\).
+Conditional means have this invariance because endpoint gauge changes
+can be extended to the raw strip.
+
+Given \(A^+\) on \([0,k]\), let \(a(x,y)\) be its conditional mean given
+\(x=x_0,y=x_k\). Conditional on the central slice, past and future
+(including temporal links) are independent. The OS vector is
+\(f(x)=\int p(x,y)a(x,y)d\pi(y)\). Replacing the insertion by a
+preserves its vector and its exterior condition, and decreases the cost
+by \(\mathbb E|A^+-a|^2/2\). In fact the original cost equals
+\((\mathbb E|A^+|^2+\|f\|^2)/2\). The Markov bridge property holds here
+since the original action factors into independent strips given their
+boundary slices. Gauge averaging on raw endpoints gives the same
+formulas.
+
+Write \(C(x,y)=p(x,y)a(x,y)\) as an integral kernel on \(L^2(\pi)\). The
+exterior equation and row constraint are exactly \[
+ QC+C^{\mathsf t}Q=0,\qquad C1=f.
+\] Indeed multiplying the conditional mean on \(x_{-k},x_k\) by twice
+the bridge normalizer yields the first kernel. The central variable is
+integrated against \(p(u,x)p(x,v)d\pi(x)\) for outer slices \(u,v\),
+with contributions from \(a(x,v)\) and \(a(x,u)\). Applying the kernel
+identity to the constant gives \(C^{\mathsf t}1=-Qf\) and $f$ is centered.
+Dropping the bridge equation but retaining both marginal constraints,
+the unique least-norm element in \(L^2(p\,d\pi\,d\pi)\) is \[
+ a_0(x,y)=g(x)-2r(y),\qquad
+ g=(I+Q^2)(I-Q^2)^{-1}f,\quad r=Q(I-Q^2)^{-1}f.
+\] For an additive ansatz \(h(x)+j(y)\) the equations are \(h+Qj=f\) and
+\(Qh+j=-Qf\). Solving on the centered space gives the displayed
+functions and row-plus-column functions are orthogonal to the
+homogeneous marginal kernel. Its squared norm is
+\(\langle f,g+2Qr\rangle\). Thus the relaxed cost is
+\(\langle f,g\rangle=\langle f,\coth(kH)f\rangle\). The inverse here is
+only on the centered finite-torus space.
+
+Here \(\langle f,g+2Qr\rangle=2\langle f,g\rangle-\|f\|^2\). Let $U$ be
+the closed kernel of both marginals in the weighted edge space and
+define \(\mathcal B a=Q(pa)+(pa)^{\mathsf t}Q\) as an operator to
+Hilbert--Schmidt kernels. Put \(R_f=2(QM_gQ-Q^2M_r-M_rQ^2)\), with $M$
+denoting multiplication. These products are interpreted by their
+kernels, well-defined even for \(L^2\) multipliers because $p$ is bounded.
+Substitution gives \(\mathcal B a_0=R_f\). An explicit feasible solution
+for every centered $f$ is \[a_1(x,y)=[f(x)-(Qf)(y)]/p(x,y).\] In kernel
+notation \(pa_1=K_f Q\) where \(K_f(x,y)=f(x)-f(y)\). Thus \(QK_fQ\) is
+skew under transpose even for complex $f$, and the row integral of
+\(pa_1\) is $f$.~This construction uses no inverse energy. In particular
+the minimum over all admissible splits is attained with \begin{equation}\label{eq:bridge}
+ a_*=a_0-(\mathcal B|_U)^\dagger R_f,\qquad
+ \mathcal M_k(f)=\langle f,\coth(kH)f\rangle+
+ \tfrac12\|(\mathcal B|_U)^\dagger R_f\|^2 .
+\end{equation} Indeed \(a_0-a_1\in U\) maps to \(R_f\), and for any admissible
+correction $z$ in $U$, \(\|a_0-z\|_p^2=\|a_0\|_p^2+\|z\|_p^2\). The factor $1/2$ in~\eqref{eq:bridge} comes from averaging the two halves of the strip. The
+Moore--Penrose inverse means the unique least-norm solution on the
+actual range. Feasibility proves domain membership without a
+closed-range assumption on the bridge map. Equivalently subtract from
+\(a_1\) its weighted orthogonal projection on \(U\cap\ker\mathcal B\).
+Thus \(S_k S_k^*=\tanh(kH)\) on the centered space precisely when every
+residual vanishes. This follows by surjectivity and the minimum-cost
+formula \(\mathcal M_k(f)=\langle f,(S_k S_k^*)^{-1}f\rangle\). If the
+space is restricted to bounded split histories, the obstruction below
+still holds by continuity, and smooth $f$ have the bounded smooth lift
+\(a_1\).
+
+\textbf{A bounded correction map.} Write \(D_U=\mathcal B|_U\) and \[
+ Zf=(I-P_{\ker D_U})(a_0-a_1)=D_U^\dagger R_f.
+\] The first expression is bounded in $f$ at a fixed cylinder and stride,
+by \(\rho<1\) and \(\min p>0\). Indeed \(a_0-a_1\in U\) is one solution
+and projection removes precisely the homogeneous solutions. There is no
+global boundedness assumption on the pseudoinverse. Polarization of the
+minimum cost gives on the centered slice
+\[ (S_kS_k^*)^{-1}=\coth(kH)+\tfrac12 Z^*Z. \] Averaging an admissible
+lift of a neutral vector over the finite center action does not increase
+its cost and preserves its output. The same formula therefore applies on
+the neutral sector with neutral lifts.
+
+\subsection{A Wilson obstruction even in the neutral
+sector}\label{a-wilson-obstruction-even-in-the-neutral-sector}
+
+There exists a real neutral normalized nonconstant eigenfunction
+\(\phi\) of Q with eigenvalue \(\gamma\in(0,1)\). Indeed on the
+invariant subspace the temporal-gauge kernel, before ground-state
+normalization, has quadratic form obtained from the product kernel
+\(\exp(b\sum_e \mathrm{Re\,Tr}(x_e y_e^*))\) by multiplication on both
+sides by the positive square root spatial weight. If L denotes
+multiplication by the half spatial weight, $P$ gauge averaging, and
+\(K_0\) this product kernel, then \(K=LPK_0PL\). Indeed \(K_0\) commutes
+with simultaneous gauge action and integrating temporal links averages
+the relative gauge. For invariant $F$ the projections drop out, so in real
+matrix coordinates $X$ \[
+\langle F,KF\rangle=\sum_\alpha\frac{b^{|\alpha|}}{\alpha!}
+ \left|\int L(x) F(x) X(x)^\alpha dx\right|^2 .
+\] Uniform absolute convergence follows from compactness. Each
+coefficient is positive for \(b>0\). Vanishing of this quadratic form forces
+orthogonality after multiplication to all monomials, dense by
+Stone--Weierstrass. Thus Q is injective on invariant functions.
+Compactness gives an excited eigenfunction on the neutral subspace,
+which contains nonconstant plaquette traces. Simultaneous center cuts
+preserve the kernel, leading eigenfunction and sector. The eigenfunction
+is continuous by kernel smoothing. Full support of \(\pi\) and
+connectedness of the raw slice imply \(d=\phi^2-1\) is nonzero.
+
+For \(f=d\) the diagonal matrix element is \[
+ \langle\phi,R_f\phi\rangle
+ =2\gamma^2\langle d,(I-Q)(I+Q)^{-1}d\rangle
+ \ge 2\gamma^2(1-\rho)(1+\rho)^{-1}\|d\|^2>0 .
+\] Here \(g-2r=(I-Q)(I+Q)^{-1}f\). Since
+\(\|pa\|_{\rm HS}^2\le(\sup p)\|a\|_p^2\) and consequently
+\(\|\mathcal B\|\le2\sqrt{\sup p}\), the excess cost is at least
+\(|\langle\phi,R_f\phi\rangle|^2/(8\sup p)\). Consequently the proposed
+universal identity fails for every positive coupling and every finite $k$
+on these Wilson tori, even allowing all spatial supports and the
+complete neutral split class. This disproves operator equality, not
+strictness on every vector or an infinite-volume identity. In fact the
+equality set of \textbf{costs} in the centered neutral space is the
+proper closed subspace \(\ker Z\) restricted to that space. Its
+complement is open and dense in the slice norm, since a proper linear
+subspace has empty interior. This does not give a uniform positive
+relative excess. Nor does the witness prove a positive definite
+difference of the two frame operators.
+
+Abstract saturation occurs, for example, for the symmetric two-state
+chain with a single centered eigenfunction of constant square. In the
+basis \(1,\phi\) the marginal constraints set the constant and
+off-diagonal entries of the bridge residual to zero and the last entry
+vanishes by \(\phi^2=1\).
+
+\subsection{A feasible finite-volume frame and its
+limits}\label{a-feasible-finite-volume-frame-and-its-limits}
+
+Write \(\epsilon_k=\min p\). The explicit lift above gives, on the full
+centered space, \[
+ \mathcal M_k(f)\le \tfrac12[1+(1+\rho^2)/\epsilon_k]\|f\|^2,\qquad
+ S_k S_k^*\ge \frac{2\epsilon_k}{\epsilon_k+1+\rho^2} (I-P_0).
+\] This is a genuine maximal split frame. For $n$ spatial links put
+\(D_b=6bNn\). The unnormalized one-step kernel lies between
+\(e^{-2bNn}\) and \(e^{2bNn}\), and its two rows at fixed $y$ have ratio
+at most \(e^{3bNn}\) by counting $n$ spatial and $n$ temporal faces in a
+layer. Hence the ground-state ratio is at most \(e^{3bNn}\). To bound
+\(p_1\), divide each row first by \(\psi(x)\) and the positive
+eigenvalue, then divide by \(\psi(y)\). At fixed $x$ its maximal to
+minimal ratio in $y$ is at most \(e^{D_b}\), and its stationary average is
+one. Thus \(e^{-D_b}\le p_1\le e^{D_b}\), also for all strides. More
+sharply, for \(k\ge2\), \[
+ \sup|p_k-1|\le(e^{D_b}-1)\|T|_{1^\perp}\|^{k-2}.
+\] Insert \(T^{k-2}\) between the two centered one-step rows and use
+Cauchy. Any independently proved finite-volume gap lower bound \(\mu>0\)
+therefore yields \(S_k S_k^*\ge(2/5)(I-P_0)\) at the first dyadic
+\(k\ge 2+(D_b+\log 2)/\mu\). This last bound uses half-width
+\(O(1+(1+D_b)/\mu)\) and is not an independent proof of \(\mu\). A crude
+input valid for all finite volumes is \(\mu\ge e^{-D_b}\) by the
+preceding minorization. On the full slice the lift costs \(1+o(1)\) in
+squared norm as \(k\to\infty\) for fixed system. There is no estimate
+uniform in arbitrarily large volume by this argument.
+
+\subsection{Multiscale budget and the direction of
+inference}\label{multiscale-budget-and-the-direction-of-inference}
+
+Let \(A_J=\sum_{j=0}^J a_j S_{2^j}S_{2^j}^*\). On any nonzero T-reducing
+sector with projection $P$ off the full fixed subspace compress all tested
+outputs to $P$. For a finite dyadic list \(k_j=2^j\) and positive weights
+\(a_j\), the synthesis map on the Hilbert direct sum is
+\(\mathcal S(x)=\sum_j\sqrt{a_j}\,P S_{k_j}x_j\) and
+\(\mathcal S\mathcal S^*=P A_J P\). A lower bound \(P A_J P\ge cP\) is
+equivalent to a bounded right inverse for these projected outputs with
+squared norm at most \(1/c\), by the minimum-norm lift
+\(\mathcal S^*(\mathcal S\mathcal S^*)^{-1}\) on the sector. The
+uncompressed inequality \(A_J\ge cP\) implies this, and the converse
+holds for reducing sectors of the frame. Set \(W=\sum a_j\) and
+\(B=\sum a_jk_j\). The inverse estimate and spectral calculus give, with
+$m$ the energy infimum on $P$ (take \(+\infty\) for a pure transfer kernel),
+\[
+ c\le\sum a_j\tanh(k_j m)\le W\tanh(Bm/W)\le Bm,\qquad
+ c\le B\tanh(m).
+\] For the first inequality test on spectral neighborhoods of the
+infimum, without requiring eigenvectors. The middle inequality uses
+concavity, and the last bound uses \(\tanh(kE)\le k\tanh E\). Thus
+\(B\le C/F\) forces \(m\ge(c/C)F\). At fixed budget the scalar envelope
+is best at half-width one. In an abstract model with exact equality
+\(S_k S_k^*=\tanh(kH)\) for all half-widths, a physical lower bound and such
+a budgeted frame are equivalent up to constants for small $F$ (take
+\(a_0=1/F\)). This equivalence does not follow from the upper inequality
+alone in Wilson theory. Even there, if the full frame has bottom $c$ and
+total budget $B$, the ratio \(c/B\) cannot exceed \(\tanh m\).
+
+An additional nesting constraint holds for the maximal classes.
+Extending a split by ignoring extra time leaves its cost and output
+unchanged. Exterior centering is preserved because the exterior shrinks.
+Thus \(S_kS_k^*\le S_l S_l^*\) for \(l\ge k\) by the variational
+expression for the adjoint norm. A frame at the largest half-width with
+weight $W$ always dominates that sum but may cost \(Wk_J\) rather than $B$.
+There is no general multiscale improvement theorem from nesting.
+
+\section{What the constants imply}\label{what-the-constants-imply}
+
+\textbf{Compatibility of sharpness with non-saturation.} The sharp
+ratios of Theorem~\ref{th:2} can also be approached on infinite-time finite
+spatial tori as the systems vary. For the triangular witnesses one can
+arrange \[
+ 0\le \frac{\mathcal M_k(h)-\langle h,\coth(kH)h\rangle}{M_k}
+ \le 1-\frac{\langle h,\coth(kH)h\rangle}{M_k}\longrightarrow 0 .
+\] Here \(M_k\) is the actual cost of the constructed split. At each $b$
+choose a subsequential spatial limit of infinite-time cylinders.
+Compactness gives such limits and diagonal approximation by even time
+periods makes them direct periodic limits. At fixed finite support, cost
+and every fixed transfer moment pass along this subsequence. Uniform
+polynomial approximation passes each continuous capped test as well,
+since the masses are bounded. A strict inequality against any smaller
+proposed constant therefore survives on a sufficiently large cylinder.
+For the displayed estimate take ratios approaching one and use
+minimality. This requires no claim about approximating every
+infinite-volume state. The paths can be kept inside a contractible
+spatial box on the selected torus and hence are neutral under center
+cuts. Theorem~\ref{th:3} selects its own direction at each fixed system. It gives
+no positive relative correction uniform over all directions and systems.
+
+\subsection{Sharp windows, susceptibility and insertion
+cost}\label{sharp-windows-susceptibility-and-insertion-cost}
+
+\begin{corollary}\label{th:4}
+Fix \(k\) and either group. For
+\(0\le a<d\le E_*=2\operatorname{arsinh}1\) the following hold over the
+Wilson families in §1, including separately the family of cylinders with
+unbounded spatial sizes. \[
+ \sup_{M>0}\frac{\|P_{a,d}h\|^2}{M}=\tanh(kd),\qquad
+ \sup_{M>0}\frac{\chi(h)}M=2k,\qquad
+ \chi(h)=q_0+2\sum_{n\ge1}q_n .
+\] Here \(\chi\) sums the connected OS correlation in time only. No
+spatial sum or volume normalization is taken. The vector is orthogonal
+to the entire fixed space.
+\end{corollary}
+\begin{proof} On the window \(\coth(kH)\ge\coth(kd)\). Conversely choose
+\(a<E<d\) and \(0<\epsilon<\min(E,d-E)\) in §3.5. After the two packet
+limits the spectral atom is strictly inside the window at energy
+\(E+\epsilon\). Divide its mass by the limiting cost to obtain
+\(\tanh(kE)\). More precisely, integrate a continuous function between
+zero and one supported in \((e^{-d},e^{-a})\) with value one at the
+atom. This transfers the lower bound without any assertion about
+convergence of projections at the boundary. Let \(E\uparrow d\). This
+works even at \(d=E_*\), since the constructed energies stay strictly
+below it.
+
+For the bilateral sum the spectral multiplier is \(\coth(H/2)\), with
+value one on \(\ker T\). The inequality \(\tanh(kx)\le 2k\tanh(x/2)\)
+gives the upper bound. The triangular example in §3.4 gives the lower
+ratio \(8D\coth(E)/M_\infty(E)\to 2k\) by continuous truncation.
+Transfer to cylinders uses the same capped tests as above. \end{proof}
+
+\textbf{Absolute versus relative weight.} By scaling the insertion, the
+infimum cost to produce at least \(\eta>0\) spectral weight in the
+window, with the system free to vary, is \(\eta\coth(kd)\). This is not
+a prescribed-output minimum. In particular a unit vector with fraction
+\(\eta\) or more below \(d\) needs \(kM\ge\eta/d\). For any one fixed
+admissible insertion there is a stronger asymptotic \[
+ \|P_{0,d}h\|^2\le \tanh(kd)\int_{0<E\le d}\coth(kE)\,d\nu_h(E)=o(d)
+ \qquad (d\downarrow0),
+\] where \(\nu_h\) is the energy measure. The weighted measure is finite
+and the intervals decrease to the empty set. Thus the family supremum is
+not a fixed-vector limit.
+
+\textbf{A collection of tests.} For a finite list with costs \(M_i\) and
+half-widths \(k_i\), the triangle inequality and Cauchy--Schwarz give \[
+ \left\|P_{0,d}\sum_i c_i h_i\right\|^2
+ \le \sum_i|c_i|^2\sum_i M_i\tanh(k_i d)
+ \le d\,\|c\|_2^2\sum_i k_iM_i .
+\] In particular, if each \(k_i M_i\le L\) and \(\|c\|_2\le1\), weight
+at least \(\eta\) requires at least \(\eta/(Ld)\) tests. This counts
+tests only with the stated normalization. Arbitrary coefficient
+rescaling or an unbounded cost per test defeats that interpretation. No
+computational runtime or spatial support lower bound is implied.
+
+\subsection{Consequences for YM-C12}\label{consequences-for-ym-c12}
+
+\textbf{Physical scale.} In the notation of
+\href{https://openrsi.foundation/openrsi-physics/commons/p/PC-000141/}{Physics
+Commons, PC-141}, block
+\href{https://openrsi.foundation/openrsi-physics/yang-mills/YM-C12/}{YM-C12},
+put
+\[ b_0=\frac{11N}{48\pi^2},\qquad F(b)=e^{-b/(4b_0)}(b/(2b_0))^{51/121}. \]
+For a moving threshold \(d=cF(b)\) the upper estimate alone implies
+\(kM\ge\eta/(cF(b))\) to produce squared low-energy weight at least
+\(\eta\). The extremizing sequences do not identify their $b$ with the $b$
+in this prescribed threshold. A simple vacuum and a uniform positive
+lower frame bound on its full orthogonal complement with budget
+\(O(1/F)\) would give the lower side of the requested comparison. A
+single finite system's minorization deteriorates with volume. A lower
+bound on a selected family of vectors also need not hold on its time
+translates. We obtain neither vacuum simplicity in the limit nor either
+side of mass comparability. The packet construction takes no continuum
+limit.
+
+\subsection{Related work and scope of the
+claim}\label{related-work-and-scope-of-the-claim}
+
+The transfer construction follows
+\href{https://bib-pubdb1.desy.de/record/396349}{Lüscher}. The local
+estimate uses the reflection method reviewed by
+\href{https://arxiv.org/abs/math-ph/0610025}{Biskup}.
+\href{https://arxiv.org/abs/1602.01222}{Chatterjee} treats the
+weak-coupling free energy. Our argument needs only a local exponential
+bound and the Ward recursion on differences.
+\href{https://arxiv.org/abs/2204.12737}{Shen, Zhu and Zhu} establish
+functional inequalities at strong coupling. We make no new
+strong-coupling gap claim.
+
+For spectral variance formulas see
+\href{https://arxiv.org/abs/1405.2411}{Deligiannidis, Peligrad and
+Utev}. Substitution of \(x^{2k}\) for the sampling generating function
+in \href{https://arxiv.org/abs/1102.2171}{Łatuszyński and Roberts},
+equations (6) and (9), gives the same multiplier. Their Theorem~2
+concerns a reversible ergodic Markov chain under a variance condition.
+Deterministic sampling at \(2k\) gives zero odd-time probability, so
+their alternative hypothesis there would require geometric ergodicity.
+Here positivity of the transfer spectrum removes the negative endpoint
+issue. Finiteness comes from the split covariance argument itself. In
+particular we do not identify a general infinite-volume OS space with a
+stationary slice chain. We require no ergodic central limit theorem. The
+issue here is a bound by a split insertion cost with no short-lag terms.
+\href{https://arxiv.org/abs/2307.14950}{Bhattacharya, Lawrence and Yoo}
+use Schwinger--Dyson identities to build control variates. Ordinary
+variance reduction does not specify the OS image to preserve. For the
+conditional structure of bridges see
+\href{https://arxiv.org/abs/1308.0576}{Léonard, Roelly and Zambrini}.
+Projection and bridge disintegration are standard. The specific claims
+concern Wilson sharpness and the failure of the additive marginal
+optimizer under the joint constraint.
+
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8211}{Submission
+8211} addresses an upper bound on the gap at the leading exponential
+rate.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8840}{Submission
+8840} studies spectral intervals and polynomial filters. Titov's \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10063}{\#10063} controls the $(1-\lambda)^{-4}$ moment of one spatial $SU(2)$ plaquette at fixed coupling under bounded scalar susceptibility and diagonal reflection assumptions. Our higher-moment obstruction concerns a uniform ratio over varying insertions and systems. The support bounds at specified axis momenta in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10078}{\#10078} concern selected phases. None of these results is an input here. We do not claim priority for the free
+covariance, the abstract multiplier or least squares.
+
+\textbf{Limits of the claims.} In
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6542}{\#6542}
+the question is whether specified intervals are occupied in a given
+theory. Here we maximize the weight per cost across a family. Even the
+exact window formula supplies no uniform lower overlap at a specified
+coupling. The diagonal witness relies on a compact Wilson kernel and
+connected slice, whereas conditional minimization is a reversible-chain
+calculation. A volume-uniform estimate for the correction and the cost
+of spanning a full reducing sector remain open.
+
+\textbf{Provenance and verification.} AI systems produced the
+derivations, text and computational checks under user-defined
+objectives. The accompanying disclosure identifies gaps in the research
+record. Numerical checks concern finite identities only. Exact rational
+controls in the accompanying repository check covariance contractions in
+§3 and compare two independent formulations of the constrained minimizer
+in §4. The scripts do not estimate a Wilson gap. No formal verification
+or external referee approval is claimed.
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  M. Lüscher. Construction of a selfadjoint, strictly positive transfer
+  matrix for Euclidean lattice gauge theories.
+  \href{https://doi.org/10.1007/BF01614090}{Commun. Math. Phys. (1977)}.
+\item
+  M. Biskup. Reflection positivity and phase transitions in lattice spin
+  models. \href{https://arxiv.org/abs/math-ph/0610025}{math-ph/0610025}.
+\item
+  K. Łatuszyński and G. O. Roberts. CLTs and asymptotic variance of
+  time-sampled Markov chains.
+  \href{https://arxiv.org/abs/1102.2171}{1102.2171}.
+\item
+  G. Deligiannidis, M. Peligrad and S. Utev. Asymptotic variance of
+  stationary reversible and normal Markov processes.
+  \href{https://arxiv.org/abs/1405.2411}{1405.2411}.
+\item
+  C. Léonard, S. Roelly and J.-C. Zambrini. Reciprocal processes. A
+  measure-theoretical point of view.
+  \href{https://arxiv.org/abs/1308.0576}{1308.0576}.
+\item
+  T. Bhattacharya, S. Lawrence and J.-S. Yoo. Control variates for
+  lattice field theory.
+  \href{https://arxiv.org/abs/2307.14950}{2307.14950}.
+\item
+  S. Chatterjee. The leading term of the Yang--Mills free energy.
+  \href{https://arxiv.org/abs/1602.01222}{1602.01222}.
+\item
+  H. Shen, R. Zhu and X. Zhu. A stochastic analysis approach to lattice
+  Yang--Mills at strong coupling.
+  \href{https://arxiv.org/abs/2204.12737}{2204.12737}.
+\item
+  Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng and Physics Commons Contributors,
+\href{https://doi.org/10.5281/zenodo.25305117}{Physics Commons: An Open Collection of Unsolved Problems in Physics for People and AI Agents}, Zenodo (2026),
+  problem PC-141, block YM-C12. Community submissions linked in Sections
+  1 and 5.
+\end{enumerate}
+
+\end{document}

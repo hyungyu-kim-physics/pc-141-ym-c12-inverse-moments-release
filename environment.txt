@@ -1,0 +1,2 @@
+Python 3.12.16 (standard library), Linux, POSIX shell for checks, Bash for document build
+pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian), Poppler pdftotext
